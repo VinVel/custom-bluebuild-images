@@ -116,7 +116,8 @@ modules:
     brew-analytics: false # disable telemetry
 
   # Keep the Kinoite desktop, but replace its stock kernel with the matching
-  # signed OGC kernel and prebuilt modules. All three images must agree on kver.
+  # signed OGC kernel and prebuilt modules. If rolling tags disagree, the script
+  # checks versioned images for the same kver, then lower patches through x.y.0.
   # Update the ogc-45 tags when image-version changes; the script rejects a mismatch.
   - type: containerfile
     snippets:

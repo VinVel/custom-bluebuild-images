@@ -29,7 +29,6 @@ modules:
         - brave-browser
         - nomacs # Gwenview sucks
         - btop # better htop
-        - kontainer
         - wine
         - krdc
         - policycoreutils-python-utils
@@ -102,6 +101,7 @@ modules:
           - org.gnome.Snapshot
           - com.github.finefindus.eyedropper
           - io.github.getnf.embellish
+          - io.github.DenysMb.Kontainer
 
   - type: systemd
     system:

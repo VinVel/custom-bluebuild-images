@@ -1,0 +1,54 @@
+#!/usr/bin/env sh
+
+# This script takes one positional argument for the name of the system-user
+# The home directory of the home user will be situated under /var/lib/system-user
+# Additionally, it will create a btrfs subvolume if on an btfrs host.
+# 
+# After that, it enables lingering for the newly-created system-user and some 
+# podman-related actions for simplified management if so desired.
+# To interact with the newly created user, you can e.g. use the following command:
+# $ sudo -u system-user bash
+
+if [ "$#" -lt 1 ] || [ "$#" -gt 1 ]; then
+    echo "Usage: add-system-user.sh <name of the system-user>" >&2
+    exit 1
+fi 
+
+USERNAME="$1"
+
+echo "Creating a system-user with the name '$USERNAME'"
+
+sudo useradd --system \
+    --btrfs-subvolume-home \
+    --create-home \
+    --shell /usr/sbin/nologin \
+    --home-dir "/var/lib/$USERNAME" \
+    --add-subids-for-system \
+    "$USERNAME"
+
+echo "Enabling lingering for system-user '$USERNAME'"
+
+sudo loginctl enable-linger "$USERNAME"
+
+if getent group "podman-svc" > /dev/null; then
+    printf "Podman Service Group exists, adding '$USERNAME' to its group [Y/n]: "
+    read -r yn
+    case "$yn" in
+        [Yy]*   ) sudo usermod -aG podman-svc "$USERNAME";;
+        [Nn]*   ) echo "Not adding '$USERNAME' to group podman-svc" ;;
+        *       ) sudo usermod -aG podman-svc "$USERNAME";;
+    esac
+else
+    echo "Podman Service Group does not exist."
+    echo "Consider adding a Podman Service group called 'podman-svc' for simplified management"
+fi
+
+if command -v podman >/dev/null 2>&1; then
+    echo "Activating podman auto-update for user $USERNAME."
+    printf 'USERNAME=<%s>, UID=<%s>, machine=<%s@.host>\n' \
+        "$USERNAME" "$(id -u "$USERNAME")" "$USERNAME"
+    sudo systemctl start user@$(id -u "$USERNAME").service
+    sudo systemctl --machine="$USERNAME@.host" --user enable --now podman-auto-update.timer
+else
+    echo "Podman is missing. Not activating auto-update for user $USERNAME."
+fi   

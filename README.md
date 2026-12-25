@@ -1,18 +1,13 @@
-# kinoite-nvidia-plus
+# VinVel's custom bluebuild images
 
-A minimal custom image based on ublue-os/kinoite-main with nvidia drivers and some default apps switched. Also some apps are preinstalled for convenience.
-
-Switched Apps:
-- Firefox ⭢ Brave Browser
-- Gwenview ⭢ Nomacs
-- htop ⭢ btop
+My custom images based on ublue-os/kinoite-main and ublue-os/ucore-hci with better defaults
 
 ## Installation
 
 > [!WARNING]  
 > [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
 
-To rebase an existing atomic Fedora installation to the latest build:
+To rebase an existing atomic Fedora installation to the latest build (kinoite-nvidia-plus):
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
   ```
@@ -25,6 +20,25 @@ To rebase an existing atomic Fedora installation to the latest build:
 - Then rebase to the signed image, like so:
   ```
   bootc switch --enforce-container-sigpolicy ghcr.io/vinvel/kinoite-nvidia-plus:latest
+  ```
+- Reboot again to complete the installation
+  ```
+  systemctl reboot
+  ```
+
+To rebase an existing atomic Fedora installation to the latest build (better-ucore-hci):
+
+- First rebase to the unsigned image, to get the proper signing keys and policies installed:
+  ```
+  bootc switch ghcr.io/vinvel/better-ucore-hci:latest
+  ```
+- Reboot to complete the rebase:
+  ```
+  systemctl reboot
+  ```
+- Then rebase to the signed image, like so:
+  ```
+  bootc switch --enforce-container-sigpolicy ghcr.io/vinvel/better-ucore-hci:latest
   ```
 - Reboot again to complete the installation
   ```

@@ -1,0 +1,71 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# image will be published to ghcr.io/<user>/<name>
+name: better-ucore-hci
+# description will be included in the image's metadata
+description: VinVel's custom image based on ublue-os/ucore-hci with better defaults, intended for servers.
+
+# the base image to build on top of (FROM) and the version tag to use
+base-image: ghcr.io/ublue-os/ucore-hci
+image-version: stable-nvidia # You can pin to a specific version of Fedora as well
+
+# module configuration, executed in order
+# you can include multiple instances of the same module
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+
+  - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+        - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
+      nonfree: rpmfusion
+    install:
+      packages:
+        - btop # better htop
+        - policycoreutils-python-utils
+        - setroubleshoot-server
+        - watchgnupg
+        - restic
+        - rclone
+
+        # nvidia specifc packages
+        - nvidia-container-toolkit
+        - nvidia-container-toolkit-base
+        - libnvidia-container-tools
+        - libnvidia-container1
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: false
+      no-gpgchecks: false
+    group-install:
+      packages:
+        - container-management
+        - virtualization
+      with-optional: false
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: false
+      no-gpgchecks: false
+    remove:
+      packages:
+        - htop
+
+  - type: systemd
+    system:
+      disabled:
+        - NetworkManager-wait-online.service
+    user:
+      enabled:
+        - podman-auto-update.timer
+
+  - type: brew
+    nofile-limits: true # increase nofile limits
+    brew-analytics: false # disable telemetry
+
+  - type: signing # this sets up the proper policy & signing files for signed images to work fully

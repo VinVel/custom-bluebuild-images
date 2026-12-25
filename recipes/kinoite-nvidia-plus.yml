@@ -3,7 +3,7 @@
 # image will be published to ghcr.io/<user>/<name>
 name: kinoite-nvidia-plus
 # description will be included in the image's metadata
-description: A minimal custom image based on ublue-os/kinoite-main with nvidia drivers and some default apps switched.
+description: VinVel's custom image based on ublue-os/kinoite-main with nvidia drivers and better defaults, intended for workstations.
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/kinoite-main

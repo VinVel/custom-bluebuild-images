@@ -21,7 +21,6 @@ modules:
     repos:
       files:
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
-        - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
       nonfree: rpmfusion
     install:
       packages:
@@ -30,13 +29,8 @@ modules:
         - setroubleshoot-server
         - watchgnupg
         - restic
-        - rclone
-
-        # nvidia specifc packages
-        - nvidia-container-toolkit
-        - nvidia-container-toolkit-base
-        - libnvidia-container-tools
-        - libnvidia-container1
+        # rclone is already installed by base image
+        # nvidia specifc packages are already being installed by the base image
       install-weak-deps: true
       skip-unavailable: false
       skip-broken: false
@@ -55,6 +49,12 @@ modules:
     remove:
       packages:
         - htop
+        - moby-engine
+        - tmux
+        - distrobox
+        - duperemove
+        - mergerfs
+        - pcp
 
   - type: systemd
     system:

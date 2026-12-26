@@ -42,8 +42,6 @@ modules:
         - restic
         - rclone
 
-        - https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
-
         # nvidia specifc packages
         - nvidia-container-toolkit
         - nvidia-container-toolkit-base
@@ -78,16 +76,6 @@ modules:
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
         - kwrite
         - htop
-  
-  - type: dnf
-    install:
-      packages:
-        - onlyoffice-desktopeditors # this needs to be seperate from the repo installation above
-      install-weak-deps: true
-      skip-unavailable: false
-      skip-broken: false
-      allow-erasing: false
-      no-gpgchecks: false
 
   - type: default-flatpaks
     configurations:
@@ -102,6 +90,11 @@ modules:
           - com.github.finefindus.eyedropper
           - io.github.getnf.embellish
           - io.github.DenysMb.Kontainer
+          - page.codeberg.JakobDev.jdDesktopEntryEdit
+          - org.onlyoffice.desktopeditors
+          - com.zettlr.Zettlr
+          - org.freedesktop.Sdk.Extension.texlive//26.08
+          - org.cockpit_project.CockpitClient
 
   - type: systemd
     system:

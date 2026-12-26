@@ -1,0 +1,10 @@
+[Unit]
+Description=Create the development Distrobox from its manifest
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/distrobox-assemble create --file /usr/share/distrobox/devtools.ini
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

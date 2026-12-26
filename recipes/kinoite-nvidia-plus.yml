@@ -19,11 +19,40 @@ modules:
 
   - type: dnf
     repos:
+      keys:
+        - https://repo.protonvpn.com/fedora-45-stable/public_key.asc
       files:
         - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
         - https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo
+        - https://packages.microsoft.com/config/rhel/10/prod.repo
+        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+        - protonvpn-stable.repo
+        - chatgpt.repo
+        - vscodium.repo
       nonfree: rpmfusion
+      copr:
+        - vinvel/Signalrgb
+        - jackgreiner/lug-helper
+        - lizardbyte/stable
+        - tarulia/obs-studio-plugins
+    replace:
+      - from-repo: rpmfusion-nonfree
+        packages:
+          - old: fdk-aac-free
+            new: fdk-aac
+        allow-erasing: true
+    remove:
+      packages:
+        # example: removing firefox (in favor of the flatpak)
+        # "firefox" is the main package, "firefox-langpacks" is a dependency
+        - firefox # Firefox sucks
+        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - kwrite
+        - htop
+        - toolbox
+
+  - type: dnf
     install:
       packages:
         - brave-browser
@@ -41,12 +70,45 @@ modules:
         - okular
         - restic
         - rclone
+        - https://zoom.us/client/latest/zoom_x86_64.rpm # zoom
+        - chatgpt
+        - distrobox
+        - zsh
+        - powershell
+        - signalrgb
+        - eza
+        - lug-helper
+        - sunshine
+        - tailscale
+        - proton-vpn-gtk-app
+        - steam
+        - spotify-launcher
 
-        # nvidia specifc packages
-        - nvidia-container-toolkit
-        - nvidia-container-toolkit-base
-        - libnvidia-container-tools
-        - libnvidia-container1
+        - repo: terra
+          packages:
+            - discord
+
+        - repo: gitlab.com_paulcarroty_vscodium_repo
+          packages:
+            - codium
+
+        - repo: nvidia-container-toolkit
+          packages:
+            - nvidia-container-toolkit
+            - nvidia-container-toolkit-base
+            - libnvidia-container-tools
+            - libnvidia-container1
+            
+        # OBS
+        - obs-studio
+        - obs-studio-plugin-x264
+        - obs-studio-plugin-distroav
+        - obs-studio-plugin-wayland-hotkeys
+        - obs-studio-plugin-advanced-scene-switcher
+        - obs-studio-plugin-pipewire-audio-capture
+        - obs-studio-plugin-media-playlist-source
+
+        
       install-weak-deps: true
       skip-unavailable: false
       skip-broken: false
@@ -56,26 +118,18 @@ modules:
       packages:
         - vlc
         - container-management
-        - c-development
         - virtualization
-        - development-tools
+        - multimedia
+      exclude:
+        # Already provided by pipewire-libs-extra in kinoite-main; the split
+        # package from the multimedia group conflicts with its newer file.
+        - pipewire-codec-aptx
       with-optional: false
       install-weak-deps: true
       skip-unavailable: false
-      skip-broken: false
+      skip-broken: true
       allow-erasing: false
       no-gpgchecks: false
-    group-remove:
-      packages:
-        - kde-media
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox # Firefox sucks
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
-        - kwrite
-        - htop
 
   - type: default-flatpaks
     configurations:
@@ -83,18 +137,25 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
+          # common tooling applications
           - it.mijorus.gearlever
           - org.gtk.Gtk3theme.Breeze
-          - com.github.k4zmu2a.spacecadetpinball
           - org.gnome.Snapshot
           - com.github.finefindus.eyedropper
           - io.github.getnf.embellish
           - io.github.DenysMb.Kontainer
           - page.codeberg.JakobDev.jdDesktopEntryEdit
+          - com.github.tchx84.Flatseal
+          - com.vysp3r.ProtonPlus
+          
+          # normal user applications
+          - com.github.k4zmu2a.spacecadetpinball
           - org.onlyoffice.desktopeditors
           - com.zettlr.Zettlr
-          - org.freedesktop.Sdk.Extension.texlive//26.08
           - org.cockpit_project.CockpitClient
+          - org.keepassxc.KeePassXC
+          - org.fkoehler.KTailctl
+          - io.missioncenter.MissionCenter
 
   - type: systemd
     system:
@@ -103,6 +164,7 @@ modules:
     user:
       enabled:
         - podman-auto-update.timer
+        - devtools-setup.service
 
   - type: brew
     nofile-limits: true # increase nofile limits

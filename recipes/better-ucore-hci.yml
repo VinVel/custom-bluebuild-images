@@ -21,6 +21,7 @@ modules:
     repos:
       files:
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+        - https://packages.microsoft.com/config/rhel/10/prod.repo
       nonfree: rpmfusion
     install:
       packages:
@@ -31,6 +32,9 @@ modules:
         - restic
         # rclone is already installed by base image
         # nvidia specifc packages are already being installed by the base image
+        - zsh
+        - eza
+        - powershell
       install-weak-deps: true
       skip-unavailable: false
       skip-broken: false

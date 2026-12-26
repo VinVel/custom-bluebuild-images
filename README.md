@@ -1,6 +1,9 @@
 # VinVel's custom bluebuild images
 
-My custom images based on ublue-os/kinoite-main and ublue-os/ucore-hci with better defaults
+My custom images based on ublue-os/kinoite-main and ublue-os/ucore-hci with better defaults.
+
+> [!IMPORTANT]
+> These images are mainly meant for my own personal use-case. You can try using them too but they can change anytime. Because of that I would also advise against using this as a base image.
 
 ## Installation
 

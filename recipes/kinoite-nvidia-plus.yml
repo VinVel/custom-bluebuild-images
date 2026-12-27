@@ -30,6 +30,9 @@ modules:
         - protonvpn-stable.repo
         - chatgpt.repo
         - vscodium.repo
+        - bs-manager.repo
+        - marktext.repo
+        - RapidRAW.repo
       nonfree: rpmfusion
       copr:
         - vinvel/Signalrgb
@@ -60,7 +63,6 @@ modules:
         - btop # better htop
         - wine
         - krdc
-        - policycoreutils-python-utils
         - setroubleshoot-server
         - kleopatra
         - kalk
@@ -72,7 +74,6 @@ modules:
         - rclone
         - https://zoom.us/client/latest/zoom_x86_64.rpm # zoom
         - chatgpt
-        - distrobox
         - zsh
         - powershell
         - signalrgb
@@ -83,6 +84,9 @@ modules:
         - proton-vpn-gtk-app
         - steam
         - spotify-launcher
+        - wivrn
+        - marktext
+        - rapid-raw
 
         - repo: terra
           packages:

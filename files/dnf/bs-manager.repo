@@ -1,0 +1,7 @@
+[bs-manager]
+name=bs-manager from GitHub via Reprox
+baseurl=https://packages.velcore.net/Zagrios/bs-manager
+enabled=1
+gpgcheck=0
+repo_gpgcheck=1
+gpgkey=https://packages.velcore.net/Zagrios/bs-manager/public.key

@@ -1,0 +1,16 @@
+[Unit]
+Description=Create the virtualization Distrobox from its manifest
+After=graphical-session.target
+ConditionPathExists=!%h/.local/state/virtualization/distrobox-created
+
+[Service]
+Type=oneshot
+# Rootful Distrobox creation must go through an interactive polkit auth prompt.
+Environment=DBX_SUDO_PROGRAM=pkexec
+ExecStart=/usr/bin/distrobox-assemble create --file /usr/share/distrobox/virtualization.ini
+ExecStartPost=/usr/bin/mkdir -p %h/.local/state/virtualization
+ExecStartPost=/usr/bin/touch %h/.local/state/virtualization/distrobox-created
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

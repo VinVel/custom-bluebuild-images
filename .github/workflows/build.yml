@@ -30,10 +30,16 @@ jobs:
           - kinoite-nvidia-plus.yml
           - better-ucore-hci.yml
     steps:
-      # the build is fully handled by the reusable github action
+      # The justfiles module reads recipes directly from these submodules.
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
       - name: Build Custom Image
         uses: blue-build/github-action@v1.14
         with:
+          skip_checkout: true
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}

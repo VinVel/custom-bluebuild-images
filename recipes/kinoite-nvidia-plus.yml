@@ -122,6 +122,7 @@ modules:
       packages:
         - vlc
         - container-management
+        - virtualization
         - multimedia
       exclude:
         # Already provided by pipewire-libs-extra in kinoite-main; the split
@@ -168,7 +169,6 @@ modules:
       enabled:
         - podman-auto-update.timer
         - devtools-setup.service
-        - virtualization-setup.service
 
   - type: brew
     nofile-limits: true # increase nofile limits

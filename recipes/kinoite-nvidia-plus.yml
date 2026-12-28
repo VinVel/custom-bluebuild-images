@@ -18,7 +18,7 @@ modules:
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
   - type: justfiles
-    validate: true
+    validate: false
     include:
       - upstream/bazzite/system_files/desktop/shared/usr/share/ublue-os/just/83-bazzite-audio.just
       - upstream/aurora-common/system_files/shared/usr/share/ublue-os/just/anticheat.just

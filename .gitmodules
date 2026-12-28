@@ -1,0 +1,3 @@
+[submodule "derivatives/bazzite"]
+	path = derivatives/bazzite
+	url = https://github.com/ublue-os/bazzite.git

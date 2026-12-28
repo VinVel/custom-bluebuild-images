@@ -1,0 +1,1 @@
+../../derivatives/bazzite/system_files/desktop/shared/usr/share/ublue-os/just/96-bazzite-anticheat.just

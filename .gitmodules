@@ -1,3 +1,6 @@
 [submodule "derivatives/bazzite"]
 	path = derivatives/bazzite
 	url = https://github.com/ublue-os/bazzite.git
+[submodule "derivatives/aurora-common"]
+	path = derivatives/aurora-common
+	url = https://github.com/get-aurora-dev/common.git

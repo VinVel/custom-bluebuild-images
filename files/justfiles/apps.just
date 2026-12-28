@@ -1,0 +1,1 @@
+../../derivatives/aurora-common/system_files/shared/usr/share/ublue-os/just/apps.just

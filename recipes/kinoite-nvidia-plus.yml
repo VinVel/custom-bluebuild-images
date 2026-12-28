@@ -17,6 +17,13 @@ modules:
       - source: system
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
+  - type: justfiles
+    validate: true
+    include:
+      - 83-bazzite-audio.just
+      - anticheat.just
+      - apps.just
+
   - type: dnf
     repos:
       keys:
@@ -112,7 +119,6 @@ modules:
         - obs-studio-plugin-pipewire-audio-capture
         - obs-studio-plugin-media-playlist-source
 
-        
       install-weak-deps: true
       skip-unavailable: false
       skip-broken: false

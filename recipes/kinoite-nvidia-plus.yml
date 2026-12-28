@@ -20,9 +20,9 @@ modules:
   - type: justfiles
     validate: true
     include:
-      - 83-bazzite-audio.just
-      - anticheat.just
-      - apps.just
+      - upstream/bazzite/system_files/desktop/shared/usr/share/ublue-os/just/83-bazzite-audio.just
+      - upstream/aurora-common/system_files/shared/usr/share/ublue-os/just/anticheat.just
+      - upstream/aurora-common/system_files/shared/usr/share/ublue-os/just/apps.just
 
   - type: dnf
     repos:

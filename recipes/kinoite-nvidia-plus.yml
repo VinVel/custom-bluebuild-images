@@ -94,6 +94,7 @@ modules:
         - wivrn
         - marktext
         - rapid-raw
+        - keepassxc
 
         - repo: terra
           packages:
@@ -163,7 +164,6 @@ modules:
           - org.onlyoffice.desktopeditors
           - com.zettlr.Zettlr
           - org.cockpit_project.CockpitClient
-          - org.keepassxc.KeePassXC
           - org.fkoehler.KTailctl
           - io.missioncenter.MissionCenter
 

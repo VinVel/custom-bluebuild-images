@@ -40,9 +40,13 @@ modules:
         - bs-manager.repo
         - marktext.repo
         - RapidRAW.repo
+        - jabref.repo
+        - noriskclient-launcher.repo
+        - proton-bridge.repo
       nonfree: rpmfusion
       copr:
         - vinvel/Signalrgb
+        - vinvel/resticprofile
         - jackgreiner/lug-helper
         - lizardbyte/stable
         - tarulia/obs-studio-plugins
@@ -95,6 +99,10 @@ modules:
         - marktext
         - rapid-raw
         - keepassxc
+        - resticprofile
+        - jabref
+        - no-risk-launcher
+        - protonmail-bridge
 
         - repo: terra
           packages:

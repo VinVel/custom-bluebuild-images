@@ -1,0 +1,7 @@
+[noriskclient-launcher]
+name=noriskclient-launcher from GitHub via Reprox
+baseurl=https://packages.velcore.net/NoRiskClient/noriskclient-launcher
+enabled=1
+gpgcheck=0
+repo_gpgcheck=1
+gpgkey=https://packages.velcore.net/NoRiskClient/noriskclient-launcher/public.key

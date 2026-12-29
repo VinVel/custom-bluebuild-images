@@ -23,18 +23,21 @@ modules:
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
         - https://packages.microsoft.com/config/rhel/10/prod.repo
       nonfree: rpmfusion
+      copr:
+        - vinvel/resticprofile
     install:
       packages:
         - btop # better htop
         - policycoreutils-python-utils
         - setroubleshoot-server
         - watchgnupg
-        - restic
+        # restic is pulled in by resticprofile
         # rclone is already installed by base image
         # nvidia specifc packages are already being installed by the base image
         - zsh
         - eza
         - powershell
+        - resticprofile
       install-weak-deps: true
       skip-unavailable: false
       skip-broken: false
@@ -55,7 +58,7 @@ modules:
         - htop
         - moby-engine
         - tmux
-        - distrobox
+        - toolbox
         - duperemove
         - mergerfs
         - pcp

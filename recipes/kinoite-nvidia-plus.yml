@@ -70,9 +70,7 @@ modules:
     install:
       packages:
         - brave-browser
-        - nomacs # Gwenview sucks
         - btop # better htop
-        - wine
         - krdc
         - setroubleshoot-server
         - kleopatra
@@ -103,6 +101,8 @@ modules:
         - jabref
         - no-risk-launcher
         - protonmail-bridge
+        - syncthing
+        - sbverify
 
         - repo: terra
           packages:
@@ -166,6 +166,8 @@ modules:
           - page.codeberg.JakobDev.jdDesktopEntryEdit
           - com.github.tchx84.Flatseal
           - com.vysp3r.ProtonPlus
+          - org.cockpit_project.CockpitClient
+          - com.usebottles.bottles
           
           # normal user applications
           - com.github.k4zmu2a.spacecadetpinball
@@ -174,6 +176,23 @@ modules:
           - org.cockpit_project.CockpitClient
           - org.fkoehler.KTailctl
           - io.missioncenter.MissionCenter
+          - ch.threema.threema-desktop
+          - com.bilingify.readest
+          - com.xnview.XnConvert
+          - io.github.martchus.syncthingtray
+          - moe.launcher.an-anime-game-launcher
+          - moe.launcher.sleepy-launcher
+          - org.nomacs.ImageLounge
+          - org.qbittorrent.qBittorrent
+
+  - type: default-flatpaks
+    configurations:
+      - notify: true
+        repo: 
+          url: https://flatpak.dolphin-emu.org/releases.flatpakrepo
+        scope: system
+        install:
+          - dolphin org.DolphinEmu.dolphin-emu
 
   - type: systemd
     system:

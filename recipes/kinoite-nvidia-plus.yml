@@ -97,6 +97,7 @@ modules:
         - protonmail-bridge
         - syncthing
         - sbverify
+        - plasma-discover-rpm-ostree
 
         - repo: terra
           packages:

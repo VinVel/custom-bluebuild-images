@@ -43,19 +43,13 @@ modules:
         - jabref.repo
         - noriskclient-launcher.repo
         - proton-bridge.repo
-      nonfree: rpmfusion
+      nonfree: negativo17
       copr:
         - vinvel/Signalrgb
         - vinvel/resticprofile
         - jackgreiner/lug-helper
         - lizardbyte/stable
         - tarulia/obs-studio-plugins
-    replace:
-      - from-repo: rpmfusion-nonfree
-        packages:
-          - old: fdk-aac-free
-            new: fdk-aac
-        allow-erasing: true
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -121,8 +115,6 @@ modules:
             
         # OBS
         - obs-studio
-        - obs-studio-plugin-x264
-        - obs-studio-plugin-distroav
         - obs-studio-plugin-wayland-hotkeys
         - obs-studio-plugin-advanced-scene-switcher
         - obs-studio-plugin-pipewire-audio-capture
@@ -149,6 +141,57 @@ modules:
       skip-broken: true
       allow-erasing: false
       no-gpgchecks: false
+
+  # Install the few RPM Fusion plugins and their compatible FFmpeg stack. The
+  # repo list is re-enabled here because selecting Negativo17 above disables it.
+  - type: dnf
+    repos:
+      files:
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-free-release/master/rpmfusion-free.repo
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-free-release/master/rpmfusion-free-updates.repo
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-nonfree-release/master/rpmfusion-nonfree.repo
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-nonfree-release/master/rpmfusion-nonfree-updates.repo
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-nonfree-release/master/rpmfusion-nonfree-tainted.repo
+      keys:
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-free-release/master/RPM-GPG-KEY-rpmfusion-free-fedora-2020
+        - https://raw.githubusercontent.com/rpmfusion/rpmfusion-nonfree-release/master/RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+      enable:
+        - rpmfusion-free
+        - rpmfusion-free-updates
+        - rpmfusion-nonfree
+        - rpmfusion-nonfree-updates
+        - rpmfusion-nonfree-tainted
+      disable:
+        - fedora-multimedia
+    install:
+      packages:
+        # The VLC plugin needs the matching RPM Fusion codec stack. The
+        # Negativo17 multimedia repo is disabled for this DNF transaction.
+        - ffmpeg
+        - obs-studio-plugin-x264
+        - vlc-plugins-freeworld
+        - obs-studio-plugin-distroav
+        - b43-firmware
+        - broadcom-bt-firmware
+        - nouveau-firmware
+        - p54pci-firmware
+      install-weak-deps: true
+      skip-unavailable: false
+      skip-broken: false
+      allow-erasing: true
+      no-gpgchecks: false
+
+  # Keep Negativo17 as the enabled non-free repository in the final image.
+  - type: dnf
+    repos:
+      enable:
+        - fedora-multimedia
+      disable:
+        - rpmfusion-free
+        - rpmfusion-free-updates
+        - rpmfusion-nonfree
+        - rpmfusion-nonfree-updates
+        - rpmfusion-nonfree-tainted
 
   - type: default-flatpaks
     configurations:

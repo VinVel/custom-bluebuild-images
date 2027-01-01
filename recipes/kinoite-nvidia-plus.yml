@@ -233,10 +233,12 @@ modules:
     configurations:
       - notify: true
         repo: 
+          name: dolphin
+          title: Dolphin Emulator
           url: https://flatpak.dolphin-emu.org/releases.flatpakrepo
         scope: system
         install:
-          - dolphin org.DolphinEmu.dolphin-emu
+          - org.DolphinEmu.dolphin-emu
 
   - type: systemd
     system:
